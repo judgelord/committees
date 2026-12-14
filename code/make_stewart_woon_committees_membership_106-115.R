@@ -637,6 +637,7 @@ committees %<>%
   mutate(party = ifelse(name == "Davidson, Warren", 200, party)) %>%
   mutate(party = ifelse(name == "Hoeven, John", 200, party))
 
+
 # short committee name
 committees %<>% mutate(committee = gsub(" AND .*|, .*|\\(.*", "", toupper(committeename)))
 committees %<>% mutate(committee = gsub(" $", "", committee))
@@ -800,16 +801,19 @@ committees %<>% mutate(chair_since_2007 = ifelse(member_committee %in% chairs, T
 committees %<>% drop_na(congress)
 
 # arrange for easy viewing
-committees %<>% select(icpsr, name, congress, chamber, committee, prestige, prestige_chair, leadership_position, position, chair_of, seniorstatus, assigneddate, terminationdate, everything()) %>% ungroup()
+committees %<>% select(icpsr, name, congress, chamber, committee, committeename, prestige, prestige_chair, leadership_position, position, chair_of, seniorstatus, assigneddate, terminationdate, everything()) %>% ungroup()
 
 save(committees, file = "data/committees_membership_103-115.rda")
 
 
 count(committees, congress)
 
+committees$committeename |> unique()
+committees$committee |> unique()
+
 
 # We only really need these + party leadership
-committees %<>% select(icpsr, congress, chamber, committee, committees, position, assigneddate, terminationdate, assignedchairdate, stewarticpsr,commcode )
+committees %<>% select(icpsr, congress, chamber, committee, committeename, committees, position, assigneddate, terminationdate, assignedchairdate, stewarticpsr,commcode )
 
 
 
