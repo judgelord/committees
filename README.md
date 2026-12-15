@@ -2,8 +2,6 @@
 
 This project combines historical congressional committee membership from the [`unitedstates/congress-legislators`](https://github.com/unitedstates/congress-legislators) project with [Stewart and Woon’s congressional committee assignment data](https://web.mit.edu/cstewart/www/data/data_page.html). It also maps committee memberships to agency oversight relationships using Lewis and Selin’s [ACUS Sourcebook of United States Executive Agencies](https://www.vanderbilt.edu/csdi/sourcebook.php).
 
-The data are organized in **long format**, preserving committee-specific memberships and positions rather than storing all of a member’s committees in a single string.
-
 The principal outputs are:
 
 - `data/members_committees_combined.rda`: one row per **member–Congress–chamber–committee**.
@@ -11,7 +9,7 @@ The principal outputs are:
 
 More detailed source records, crosswalks, and diagnostic files can be reproduced with the repository’s scripts.
 
-## Workflow
+# Workflow to update or reproduce these data
 
 1. Download historical committee membership YAML snapshots.
 2. Combine snapshots and attach legislator and committee metadata.
@@ -95,7 +93,7 @@ data/membership_snapshots.rda
 
 Important fields include:
 
-- `snapshot_date`: Git commit date extracted from the filename.
+- `snapshot_date`: Git commit date extracted from the filename. See issue #8
 - `congress`: Congress inferred from the snapshot date.
 - `source_file` and `source_path`: source-file provenance.
 - `thomas_id`: committee identifier from the YAML structure.
@@ -104,11 +102,11 @@ Important fields include:
 
 Repeated observations across snapshots are retained at this stage. They are not necessarily distinct assignment spells.
 
-## United States membership data
+## @unitedstates membership data
 
 ### `code/make_members_committees.R`
 
-Prepares the United States data in long format using the historical membership data, committee directory, and current and historical legislator metadata.
+Prepares the @unitedstates data in long format using the historical membership data, committee directory, and current and historical legislator metadata.
 
 The script:
 
@@ -197,7 +195,7 @@ Abolished committees and separate select committees receive separate identifiers
 The merge script:
 
 - Reads the long-format source datasets and committee crosswalks.
-- Removes specified incorrect United States member-identity pairs before merging.
+- Removes specified incorrect @unitedstates member-identity pairs before merging.
 - Quarantines unresolved member IDs, committee names, and member chambers.
 - Checks for conflicting identifiers and duplicate join keys.
 - Applies fully resolved committee corrections.
@@ -228,7 +226,7 @@ Important variables include:
 - `committee_id`: canonical committee identifier.
 - `committee_canonical`: harmonized committee name.
 - `positions_sw`: Stewart positions associated with that committee membership.
-- `positions_unitedstates`: United States positions associated with that committee membership.
+- `positions_unitedstates`: @unitedstates positions associated with that committee membership.
 - `committee_names_sw` and `committee_names_unitedstates`: source names.
 - `n_records_sw` and `n_records_unitedstates`: contributing source-record counts, when available.
 - `in_stewart` and `in_unitedstates`: source-membership indicators.
@@ -251,7 +249,7 @@ The summary file contains a convenience member–Congress–chamber table with c
 
 ### Corrections
 
-Committee corrections are treated as replacements of the specified United States member–Congress–chamber committee set.
+Committee corrections are treated as replacements of the specified @unitedstates member–Congress–chamber committee set.
 
 Correction names are standardized before application:
 
@@ -421,7 +419,7 @@ Report the release or repository commit used and the actual Congress coverage of
 Underlying sources:
 
 - Charles Stewart III and Jonathan Woon. *Congressional Committee Assignments*. Cite the specific release used.
-- The United States project. *Unitedstates/Congress-Legislators*. Cite the repository and relevant version or access date.
+- The @unitedstates project. *Unitedstates/Congress-Legislators*. Cite the repository and relevant version or access date.
 - David E. Lewis and Jennifer L. Selin. 2012. *ACUS Sourcebook of United States Executive Agencies*. Administrative Conference of the United States.
 
 If using additional variables from Voteview or other datasets, cite those sources as well.
