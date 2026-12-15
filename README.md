@@ -2,6 +2,8 @@
 
 This project combines historical congressional committee membership from the [`unitedstates/congress-legislators`](https://github.com/unitedstates/congress-legislators) project with [Stewart and Woon’s congressional committee assignment data](https://web.mit.edu/cstewart/www/data/data_page.html). It also maps committee memberships to agency oversight relationships using Lewis and Selin’s [ACUS Sourcebook of United States Executive Agencies](https://www.vanderbilt.edu/csdi/sourcebook.php).
 
+It currently covers the 103rd-119th Congresses (see coverage.md).
+
 The principal outputs are:
 
 - `data/members_committees_combined.rda`: one row per **member–Congress–chamber–committee**.
